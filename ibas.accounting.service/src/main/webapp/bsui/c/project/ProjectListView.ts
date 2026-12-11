@@ -79,6 +79,13 @@ namespace accounting {
                                 }),
                             }),
                             new sap.extension.table.DataColumn("", {
+                                label: ibas.i18n.prop("bo_project_dataowner"),
+                                template: new sap.extension.m.UserText("", {}).bindProperty("bindingValue", {
+                                    path: "dataOwner",
+                                    type: new sap.extension.data.Alphanumeric()
+                                })
+                            }),
+                            new sap.extension.table.DataColumn("", {
                                 label: ibas.i18n.prop("bo_project_reference1"),
                                 template: new sap.extension.m.Text("", {
                                 }).bindProperty("bindingValue", {
@@ -95,6 +102,10 @@ namespace accounting {
                                     type: new sap.extension.data.Alphanumeric()
                                 }),
                                 width: "16rem",
+                            }),
+                            new sap.extension.table.DataColumn("", {
+                                label: ibas.i18n.prop("bo_project_remarks"),
+                                template: new sap.extension.m.Text("", {}).bindProperty("bindingValue", { path: "remarks", type: new sap.extension.data.Alphanumeric() })
                             }),
                         ],
                         rowSettingsTemplate: new sap.ui.table.RowSettings("", {
